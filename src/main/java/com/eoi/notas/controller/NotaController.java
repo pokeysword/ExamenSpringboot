@@ -4,6 +4,7 @@ import com.eoi.notas.domain.Nota;
 import com.eoi.notas.exception.AlumnoNotFoundException;
 import com.eoi.notas.service.AlumnoService;
 import com.eoi.notas.service.NotaService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -56,11 +57,9 @@ public class NotaController {
      */
     @PostMapping("/notas/nueva")
     public String guardarNota(
-            @ModelAttribute("notaForm") NotaForm notaForm,
+            @Valid @ModelAttribute("notaForm") NotaForm notaForm,
             BindingResult bindingResult,
             Model model) {
-        validarFormulario(notaForm, bindingResult);
-
         if (bindingResult.hasErrors()) {
             cargarAlumnos(model);
             return "nota-formulario";
@@ -86,26 +85,5 @@ public class NotaController {
      */
     private void cargarAlumnos(Model model) {
         model.addAttribute("alumnos", alumnoService.obtenerTodos());
-    }
-
-    /**
-     * Comprueba que se haya elegido un alumno y que la puntuación esté entre 0 y 10.
-     */
-    private void validarFormulario(NotaForm notaForm, BindingResult bindingResult) {
-        if (!bindingResult.hasFieldErrors("alumnoId") && notaForm.getAlumnoId() == null) {
-            bindingResult.rejectValue("alumnoId", "alumno.required", "Selecciona un alumno.");
-        }
-
-        if (!bindingResult.hasFieldErrors("puntuacion")) {
-            if (notaForm.getPuntuacion() == null) {
-                bindingResult.rejectValue("puntuacion", "puntuacion.required", "Introduce una puntuación.");
-            } else if (notaForm.getPuntuacion() < 0 || notaForm.getPuntuacion() > 10) {
-                bindingResult.rejectValue(
-                        "puntuacion",
-                        "puntuacion.range",
-                        "La puntuación debe estar entre 0 y 10."
-                );
-            }
-        }
     }
 }

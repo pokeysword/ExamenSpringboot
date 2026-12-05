@@ -6,14 +6,14 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import lombok.Getter;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.ToString;
 
 /** Representa a un alumno y al idioma en el que está matriculado. */
 @Entity
-@Getter
-@Setter
+@Data
 @NoArgsConstructor
 public class Alumno {
 
@@ -34,5 +34,7 @@ public class Alumno {
     /** Idioma asociado; varios alumnos pueden estar matriculados en el mismo idioma. */
     @ManyToOne
     @JoinColumn(name = "idioma_id")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Idioma idioma;
 }

@@ -5,17 +5,17 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
-import lombok.Getter;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.ToString;
 
 import java.util.HashSet;
 import java.util.Set;
 
 /** Representa un idioma y los alumnos que lo tienen asignado. */
 @Entity
-@Getter
-@Setter
+@Data
 @NoArgsConstructor
 public class Idioma {
 
@@ -29,5 +29,7 @@ public class Idioma {
 
     /** Colección inversa de alumnos; la clave foránea se guarda en Alumno. */
     @OneToMany(mappedBy = "idioma")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Set<Alumno> alumnos = new HashSet<>();
 }

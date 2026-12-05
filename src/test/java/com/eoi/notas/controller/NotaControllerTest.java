@@ -12,6 +12,8 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyDouble;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -89,5 +91,18 @@ class NotaControllerTest {
                 .andExpect(model().attributeHasFieldErrors("notaForm", "puntuacion"));
 
         verify(notaService, never()).añadirParaAlumno(7L, 11.0);
+    }
+
+    /** Comprueba que los campos obligatorios se validan cuando llegan vacíos. */
+    @Test
+    void rechazaCamposObligatoriosVacios() throws Exception {
+        when(alumnoService.obtenerTodos()).thenReturn(List.of(new Alumno()));
+
+        mockMvc.perform(post("/notas/nueva"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("nota-formulario"))
+                .andExpect(model().attributeHasFieldErrors("notaForm", "alumnoId", "puntuacion"));
+
+        verify(notaService, never()).añadirParaAlumno(any(), anyDouble());
     }
 }

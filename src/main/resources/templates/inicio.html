@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<!-- Página inicial de la aplicación de gestión de notas. -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Define la codificación de caracteres y el título que aparece en el navegador. -->
+    <meta charset="UTF-8">
+    <title>Gestión de notas EOI</title>
+</head>
+<body>
+<!-- Presenta accesos a las funciones principales de la aplicación. -->
+<main>
+    <h1>Gestión de notas EOI</h1>
+    <!-- Abre el formulario para registrar una nota a un alumno. -->
+    <p><a th:href="@{/notas/nueva}">Registrar una nota</a></p>
+    <!-- Enlaces de ejemplo para consultar los alumnos cargados al iniciar la aplicación. -->
+    <p><a th:href="@{/aprobado/1}">Consultar la media de Ana</a></p>
+    <p><a th:href="@{/aprobado/2}">Consultar la media de Luis</a></p>
+</main>
+</body>
+</html>

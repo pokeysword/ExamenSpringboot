@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- Documento HTML en español que presenta el formulario MVC de alta de notas. -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Define la codificación de caracteres y el título de la página. -->
+    <meta charset="UTF-8">
+    <title>Registrar nota</title>
+</head>
+<body>
+<!-- Contiene el formulario y los mensajes de validación visibles para el usuario. -->
+<main>
+    <h1>Registrar nota</h1>
+
+    <!-- Envía al controlador los campos asociados al objeto NotaForm. -->
+    <form th:action="@{/notas/nueva}" th:object="${notaForm}" method="post">
+        <!-- Muestra los errores generales, por ejemplo si el alumno no tiene idioma asignado. -->
+        <div th:if="${#fields.hasGlobalErrors()}">
+            <p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+        </div>
+
+        <!-- Permite elegir un alumno; su idioma matriculado se asigna a la nota automáticamente. -->
+        <label for="alumnoId">Alumno:</label>
+        <select id="alumnoId" th:field="*{alumnoId}" required>
+            <option value="">Selecciona un alumno</option>
+            <option th:each="alumno : ${alumnos}"
+                    th:value="${alumno.id}"
+                    th:text="${alumno.nombre}">
+            </option>
+        </select>
+        <p th:if="${#fields.hasErrors('alumnoId')}" th:errors="*{alumnoId}"></p>
+
+        <!-- Limita también en el navegador la puntuación al rango permitido por el servidor. -->
+        <label for="puntuacion">Puntuación (0–10):</label>
+        <input id="puntuacion"
+               type="number"
+               th:field="*{puntuacion}"
+               min="0"
+               max="10"
+               step="0.1"
+               required>
+        <p th:if="${#fields.hasErrors('puntuacion')}" th:errors="*{puntuacion}"></p>
+
+        <!-- Envía los datos para guardarlos en la base de datos. -->
+        <button type="submit">Guardar nota</button>
+    </form>
+
+    <!-- Ofrece una forma de volver a la página principal de consulta. -->
+    <p><a th:href="@{/}">Volver al inicio</a></p>
+</main>
+</body>
+</html>

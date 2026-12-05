@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<!-- Página HTML que presenta al usuario la media calculada por el controlador MVC. -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Define la codificación y el título de la pestaña del navegador. -->
+    <meta charset="UTF-8">
+    <title>Nota media del alumno</title>
+</head>
+<body>
+<!-- Contiene los datos que el controlador añade al modelo de Thymeleaf. -->
+<main>
+    <h1>Nota media</h1>
+    <!-- Thymeleaf sustituye los valores por el identificador y la media del alumno. -->
+    <p>Alumno: <span th:text="${alumnoId}"></span></p>
+    <p>Nota media: <span th:text="${notaMedia}"></span></p>
+    <!-- Permite volver a la página de inicio de la aplicación. -->
+    <p><a th:href="@{/}">Volver al inicio</a></p>
+</main>
+</body>
+</html>
